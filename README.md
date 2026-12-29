@@ -1,4 +1,4 @@
-# Paystack
+# Paystack Clone
 
 **A production-inspired payment platform built with Java 21 and Spring Boot.**
 
