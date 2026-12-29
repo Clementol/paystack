@@ -8,7 +8,7 @@ Paystack models the core capabilities of a modern payment provider: merchant onb
 
 ## Why This Project Stands Out
 
-- **End-to-end payment workflows** for orders, authorization, capture, refunds, and state transitions.
+- **End-to-end payment workflows** for orders, authorization, capture, and state transitions.
 - **Reliability-first event processing** using the transactional outbox pattern and Kafka.
 - **Secure card data handling** with generated data encryption keys and envelope encryption.
 - **Merchant isolation** through JWT and API-key authentication, Redis-backed API-key caching, and merchant-scoped operations.
