@@ -1,0 +1,80 @@
+package com.codingshuttle.paystack.payment.entity;
+
+import com.codingshuttle.paystack.common.entity.BaseEntity;
+import com.codingshuttle.paystack.common.entity.Money;
+import com.codingshuttle.paystack.common.enums.PaymentMethod;
+import com.codingshuttle.paystack.common.enums.PaymentStatus;
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+
+@Entity
+@Table(name = "payment",
+    indexes = {
+        @Index(name = "idx_payment_order_id", columnList = "order_id"),
+         @Index(name = "idx_payment_merchant_id", columnList = "merchant_id")
+    }
+)
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Payment extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "order_id", nullable = false)
+    private OrderRecord orderRecord;
+
+    // no FK - cross service boundary
+    @Column(name = "merchant_id", nullable = false)
+    private UUID merchantId;
+
+    @Embedded
+    private Money money;
+
+    @Column(nullable = false, length = 100)
+    private String idempotencyKey;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentStatus status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentMethod method;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, Object> methodDetails;
+
+    @Column(length = 100)
+    private String bankReference;
+
+    @Column(length = 100)
+    private String processorReference;
+
+    private String errorCode;
+
+    private String errorDescription;
+
+    private LocalDateTime authorizedAt;
+
+    private LocalDateTime capturedAt;
+
+    private LocalDateTime failedAt;
+
+    private LocalDateTime refundedAt;
+
+    private LocalDateTime settledAt;
+
+
+}
